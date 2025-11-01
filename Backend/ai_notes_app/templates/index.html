@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Note Summarizer</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .load {
+            border: 8px solid #f3f3f3; /* Light grey */
+            border-top: 8px solid #3498db; /* Blue */
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 2s linear infinite;
+            margin: auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+
+</head>
+<body class="flex flex-col min-h-screen bg-gray-100 font-sans">
+
+    <!-- Nav Bar -->
+    <nav class="bg-blue-600 p-4 text-white flex justify-between items-center w-full">
+
+        <div>
+            <h1 class="text-3xl font-bold">AI Note Generator</h1>
+        </div>
+
+        <div>
+                <a href="#" class="mx-2 hover:underline">Logout</a>
+                
+        </div>
+
+
+    </nav>
+
+    <!-- Main Content -->
+
+    <div class="flex flex-col flex-grow container mx-auto my-8 px-4 sm">
+            <div class="flex flex-col flex-grow max-w-xl mx-auto bg-white p-6 rounded-lg shadow-lg transition duration-300 ease-in-out hover:shadow-xl">
+                <!---Intro Section--->
+                <div class="flex-grow text-center">
+                    <h2 class="text-3xl font-semibold">Welcome to AI Note Generator</h2>
+                    <br>       
+                    <p>
+                        Your personal assistant for generating concise notes using AI <br>
+                        Simply enter the link below and let me create the summary for you!
+                    </p>
+                </div>
+                <br>
+
+                <!---Input Section--->
+                <div class="flex-grow">
+                    <h2 class="font-semibold text-xl text-center">
+                        Enter the URL of the article or document you want to summarize:
+                    </h2>
+                    
+                    <div>
+                        <input id="link" type="url" placeholder="Enter URL here" class="w-full p-2 border border-gray-300 rounded mt-4">
+                        <button id="generateSummary" class="mt-4 w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 active:bg-blue-800 active:transform active:scale-95 transition duration-300">Generate Summary</button>
+                    </div>
+                </div>
+
+                <!---Output Section--->
+                <section class="flex-grow">
+                    <h2 class="font-semibold text-xl text-center mt-8">Generated Summary:</h2>
+                    <div id="summaryContent" class="mt-4 p-4 rounded bg-gray-50 min-h-[100px]">
+                        <!-- Summary will be displayed here -->
+                        <!-- Section for loading circle -->
+                        <div style="display: none;" id="loading" class="load"></div>
+                    </div>
+                </section>
+            </div>
+
+    </div>
+    <footer class="text-center p-4 text-black mt-4">
+        Created by <a href="https://www.linkedin.com/in/tasir-bhuiyan">Tasir Bhuiyan</a>
+    </footer>
+
+</body>
+</html>
